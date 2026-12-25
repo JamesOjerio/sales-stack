@@ -112,7 +112,7 @@ def test_turn_ends_only_on_a_final_idle_after_our_message():
 
 def test_every_paid_or_saving_tool_waits_for_approval_in_the_agent_file():
     yaml = pytest.importorskip("yaml")
-    config = yaml.safe_load((ROOT / "agents/midas/agent.md").read_text().split("---\n")[1])
+    config = yaml.safe_load((ROOT / "agents/midas/agent.md").read_text(encoding="utf-8").split("---\n")[1])
     apollo = next(t for t in config["tools"] if t["type"] == "mcp_toolset")
     assert apollo["default_config"]["enabled"] is False
     policy = {c["name"]: c["permission_policy"]["type"] for c in apollo["configs"]}

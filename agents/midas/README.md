@@ -15,10 +15,11 @@ Run these on your own computer, from the root of this repository. You need a Cla
 
 1. Install the `ant` command line tool (2.18.0 or later) and the Python SDK, then sign in:
    ```sh
-   curl -fsSL https://platform.claude.com/install/ant.sh | sh
+   curl -fsSL https://platform.claude.com/install/ant.sh | sh   # Mac and Linux; for Windows see below
    pip install 'anthropic>=2.19'
    ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
    ```
+   On Windows, download the zip for your computer from the [`ant` releases page](https://github.com/anthropics/anthropic-cli/releases), unzip it, and put the folder with `ant.exe` on your `Path`. Run the other commands in PowerShell.
 2. Create Midas. The first command only shows the plan:
    ```sh
    ant apply --dry-run -v agents/midas/agent.md agents/midas/environment.yaml agents/midas/vault.yaml
@@ -29,6 +30,11 @@ Run these on your own computer, from the root of this repository. You need a Cla
 4. To use Midas from any folder, link its skill into your Claude Code skills:
    ```sh
    mkdir -p ~/.claude/skills && ln -s "$PWD/.claude/skills/midas" ~/.claude/skills/midas
+   ```
+   On Windows:
+   ```powershell
+   New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
+   New-Item -ItemType Junction -Path "$HOME\.claude\skills\midas" -Target "$PWD\.claude\skills\midas"
    ```
 
 ## Use it

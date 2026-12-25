@@ -156,7 +156,7 @@ def load_ids():
     for folder in [*here.parents, Path.cwd(), *Path.cwd().parents]:
         lock = folder / "claude-lock.json"
         if lock.is_file():
-            resources = json.loads(lock.read_text()).get("resources", {})
+            resources = json.loads(lock.read_text(encoding="utf-8")).get("resources", {})
             for key in ids:
                 entry = resources.get(f"./agents/midas/{key}.{'md' if key == 'agent' else 'yaml'}", {})
                 ids[key] = ids[key] or entry.get("id")
@@ -328,6 +328,8 @@ def parse_args(argv=None):
 
 
 def main():
+    for stream in (sys.stdout, sys.stderr):
+        stream.reconfigure(encoding="utf-8")  # Windows consoles can't print every character otherwise
     args = parse_args()
     try:
         import anthropic
