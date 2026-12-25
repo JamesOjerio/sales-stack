@@ -2,6 +2,12 @@
 
 Skills and tools for sales and lead generation.
 
+## Agents
+
+| Agent | What it does |
+|---|---|
+| [Midas](agents/midas/README.md) | A Claude managed agent that runs the skills below. Send a client brief, approve the Apollo credit spend, and get back a checked lead spreadsheet. |
+
 ## Skills
 
 | Skill | What it does |

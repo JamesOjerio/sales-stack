@@ -1,0 +1,3 @@
+# The container for Midas' sign-ins. The Apollo sign-in is added in the Claude Console, never in this file.
+type: vault
+display_name: Midas

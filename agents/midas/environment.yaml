@@ -1,0 +1,5 @@
+# The sandbox can reach only the agent's own MCP servers (Apollo). openpyxl is preinstalled.
+name: midas-env
+config:
+  type: cloud
+  networking: {type: limited, allow_mcp_servers: true}
